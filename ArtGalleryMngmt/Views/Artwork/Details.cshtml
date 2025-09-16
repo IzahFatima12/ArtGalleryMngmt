@@ -1,0 +1,176 @@
+﻿@model ArtGalleryMngmt.Models.Artwork
+
+@{
+    ViewBag.Title = "Artwork Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var bgImageUrl = Url.Content("~/Content/Images/details-bg.png");
+}
+
+<style>
+    body {
+        background-color: #f9f5f0;
+        background-image: url('@bgImageUrl');
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+        position: relative;
+    }
+
+    .artwork-details {
+        padding: 60px 0;
+    }
+
+    .artwork-title {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .artwork-meta {
+        font-size: 1.1rem;
+        color: #555;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .sticky-action-bar {
+        position: fixed;
+        top: 90px; /* was 20px */
+        right: 20px;
+        z-index: 9999;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 8px 14px;
+        border-radius: 30px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+
+    .sticky-action-bar a {
+        padding: 7px 16px;
+        font-size: 0.9rem;
+        border-radius: 20px;
+        text-decoration: none;
+        color: #fff;
+        transition: all 0.3s ease;
+    }
+
+    .btn-edit {
+        background-color: #264653;
+    }
+
+    .btn-edit:hover {
+        background-color: #1f3a43;
+    }
+
+    .btn-delete {
+        background-color: #e63946;
+    }
+
+    .btn-delete:hover {
+        background-color: #d62828;
+    }
+
+    .btn-back {
+        background-color: #6c757d;
+    }
+
+    .btn-back:hover {
+        background-color: #5a6268;
+    }
+
+    .artwork-image {
+        display: block;
+        margin: 0 auto 40px auto;
+        max-height: 550px;
+        width: auto;
+        object-fit: contain;
+        border-radius: 12px;
+        box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+    }
+
+    .artwork-description {
+        font-size: 1.15rem;
+        line-height: 1.8;
+        color: #333;
+        max-width: 850px;
+        margin: 0 auto 50px auto;
+        text-align: center;
+    }
+</style>
+
+<!-- Sticky Buttons — now visible -->
+<div class="sticky-action-bar">
+    <a href="@Url.Action("Edit", "Artwork", new { id = Model.ArtworkId })" class="btn-edit">Edit</a>
+    @using (Html.BeginForm("Delete", "Artwork", new { id = Model.ArtworkId }, FormMethod.Post, new { @id = "delete-form" }))
+    {
+        @Html.AntiForgeryToken()
+        <button type="button" id="delete-btn" class="btn btn-danger">
+            <i class="bi bi-trash"></i> Delete
+        </button>
+    }
+
+    <a asp-action="Index" href="/Artwork" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+</div>
+
+
+
+
+
+
+<section class="artwork-details container">
+
+    <h1 class="artwork-title">@Model.Title</h1>
+
+    <p class="artwork-meta">
+        Artist: <strong>@(Model.Artist != null ? Model.Artist.Name : "Unknown")</strong>
+    </p>
+
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <img src="@Model.ImageUrl" alt="@Model.Title" class="artwork-image" />
+    }
+    else
+    {
+        <p class="text-muted fst-italic text-center">Image not available</p>
+    }
+
+    <div class="artwork-description">
+        @Model.Description
+    </div>
+
+</section>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.getElementById('delete-btn').addEventListener('click', function () {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "This artwork will be permanently deleted!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#e3342f',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, delete it!',
+                customClass: {
+                    popup: 'shadow-lg rounded-3',
+                    confirmButton: 'btn btn-danger me-2',
+                    cancelButton: 'btn btn-secondary'
+                },
+                buttonsStyling: false
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('delete-form').submit();
+                }
+            });
+        });
+    </script>
+    }

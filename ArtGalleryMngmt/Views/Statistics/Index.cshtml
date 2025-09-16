@@ -1,0 +1,79 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Statistics";
+}
+
+<h2 class="my-4 text-center">🎨 Artworks per Artist</h2>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card mb-5 shadow-sm">
+                <div class="card-body">
+                    <!-- Chart container -->
+                    <div class="chart-container" style="position: relative; width: 100%; height: 400px;">
+                        <canvas id="artChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Data from controller
+        var statData = @Html.Raw(ViewBag.StatData);
+        var labels   = statData.map(x => x.Artist);
+        var counts   = statData.map(x => x.Count);
+
+        var ctx = document.getElementById('artChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Number of Artworks',
+                    data: counts,
+                    backgroundColor: ' #264653',
+                    borderColor:   'rgba(54, 162, 235, 1)',
+                    borderWidth: 1,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: { display: false },
+                },
+                scales: {
+                    x: { grid: { display: false } },
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 }
+                    }
+                }
+            }
+        });
+    </script>
+}
+
+<style>
+    /* Optional: card and header tweaks */
+    .card {
+        border: none;
+        border-radius: 0.75rem;
+    }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .chart-container {
+        background: #fff;
+        padding: 1rem;
+        border-radius: 0.5rem;
+    }
+</style>

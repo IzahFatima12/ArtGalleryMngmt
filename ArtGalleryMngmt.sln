@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArtGalleryMngmt", "ArtGalleryMngmt\ArtGalleryMngmt.csproj", "{D62AA4DA-0DC3-40F0-86C8-F3A4695E8832}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D62AA4DA-0DC3-40F0-86C8-F3A4695E8832}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D62AA4DA-0DC3-40F0-86C8-F3A4695E8832}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D62AA4DA-0DC3-40F0-86C8-F3A4695E8832}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D62AA4DA-0DC3-40F0-86C8-F3A4695E8832}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DFD53CC3-F1C9-40C8-A14B-8CDF08F16ACE}
+	EndGlobalSection
+EndGlobal

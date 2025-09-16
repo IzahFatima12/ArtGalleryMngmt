@@ -1,0 +1,67 @@
+﻿@model IEnumerable<ArtGalleryMngmt.Models.Artist>
+@{
+    ViewBag.Title = "Our Artists";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center my-4">
+        <h2>Meet Our Artists</h2>
+        <a class="btn btn-success" href="@Url.Action("Create", "Artists")">Add New Artist</a>
+    </div>
+
+    <div class="row">
+        @foreach (var artist in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100 border-0 bg-light">
+                    <div class="card-body text-center">
+                        <img src="@artist.PortraitUrl" class="rounded-circle mb-3" style="width:200px;height:200px;object-fit:cover" />
+                        <h5 class="card-title">@artist.Name</h5>
+                        <div class="d-flex justify-content-center gap-2 mt-3">
+                            <a class="btn btn-sm btn-outline-primary" href="@Url.Action("Details","Artists", new { id = artist.ArtistId })">Details</a>
+                            <a class="btn btn-sm btn-outline-secondary" href="@Url.Action("Edit","Artists",   new { id = artist.ArtistId })">Edit</a>
+
+                            @* DELETE via POST + SweetAlert2 *@
+                            @using (Html.BeginForm("Delete", "Artists", new { id = artist.ArtistId }, FormMethod.Post, new { id = "delete-form-" + artist.ArtistId }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-danger"
+                                        onclick="confirmArtistDelete(@artist.ArtistId)">
+                                    Delete
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+    function confirmArtistDelete(id) {
+      Swal.fire({
+        title: 'Are you sure?',
+        text: "This artist will be permanently removed!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#e3342f',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Yes, delete!',
+        customClass: {
+          popup: 'shadow-lg rounded-3',
+          confirmButton: 'btn btn-danger me-2',
+          cancelButton: 'btn btn-secondary'
+        },
+        buttonsStyling: false
+      }).then(result => {
+        if (result.isConfirmed) {
+          document.getElementById('delete-form-' + id).submit();
+        }
+      });
+    }
+    </script>
+}
